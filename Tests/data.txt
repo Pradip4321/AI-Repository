@@ -1,0 +1,5 @@
+what are mcp servers?
+Microsoft Copilot acts as an agent and it uses Claude Haiku 4.5 LLM model
+LLM Model is like brain & whatever commands/prompts we are giving, it understand first
+The mcp servers connects the copilot to outer world i.e. internet 
+mcp server carries our commands and passes it to agent

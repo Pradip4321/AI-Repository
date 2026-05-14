@@ -13,7 +13,7 @@ class ShoppingCartPage:
         """Click on the shopping cart"""
         self.page.get_by_role("link", name="items in cart").click()
     
-    def verify_product_in_cart(self, product_name: str):
+    def verify_product_in_cart(self, product_name: str): 
         """Verify that a product is visible in the cart"""
         product_locator = self.page.get_by_role("link", name=product_name, exact=True)
         expect(product_locator).to_be_visible()

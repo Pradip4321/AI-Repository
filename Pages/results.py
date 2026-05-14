@@ -1,6 +1,6 @@
 from playwright.sync_api import Page, Locator
 
-
+2qygwygqywq
 class ResultsPage:
     """Page Object for Amazon Search Results Page"""
     
