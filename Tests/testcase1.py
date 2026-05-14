@@ -36,3 +36,4 @@ def test_amazon_shopping_flow(page: Page) -> None:
     # Shopping Cart Actions
     shopping_cart_page.click_cart()
     shopping_cart_page.verify_iphone_in_cart()
+   

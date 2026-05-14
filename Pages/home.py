@@ -26,3 +26,5 @@ class HomePage:
         self.click_search_box()
         self.search_product(product_name)
         self.click_go_button()
+
+        
