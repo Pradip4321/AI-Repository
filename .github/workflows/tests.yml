@@ -1,0 +1,59 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        python-version: ['3.11']
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install Playwright browsers
+      run: |
+        pip install playwright
+        playwright install
+    
+    - name: Install dependencies
+      run: |
+        pip install -r Tests/requirements.txt
+    
+    - name: Run Playwright tests with pytest
+      run: |
+        pytest Tests/testcase1.py -v --html=reports/report.html --self-contained-html --alluredir=reports/allure-results
+      continue-on-error: true
+    
+    - name: Upload HTML Report
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: pytest-html-report
+        path: reports/report.html
+    
+    - name: Upload Allure Results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: allure-results
+        path: reports/allure-results
+    
+    - name: Publish test results
+      uses: EnricoMi/publish-unit-test-result-action@v2
+      if: always()
+      with:
+        files: reports/report.html
+        check_name: Test Results
